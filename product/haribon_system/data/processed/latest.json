@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-05T07:14:32.024023+08:00",
+  "last_updated": "2026-12-06T06:42:52.337208+08:00",
   "status": "ok",
   "failed_locations": [],
   "ensemble_fallback_locations": [],
@@ -14,9 +14,9 @@
       "location": "Cancabato Bay",
       "latitude": 11.2249,
       "longitude": 125.0131,
-      "date": "2026-12-05",
+      "date": "2026-12-06",
       "risk_level": "Very Low Risk",
-      "confidence": "74.5%",
+      "confidence": "74.7%",
       "red_tide_probability": "Very Low",
       "recommendations": [
         "Conditions are favorable.",
@@ -24,15 +24,15 @@
         "Continue regular monitoring."
       ],
       "contributing_factors": {
-        "chl-a": 0.645,
-        "sst": 29.05,
-        "salinity": 34.01,
-        "rainfall": 20.3
+        "chl-a": 0.649,
+        "sst": 29.09,
+        "salinity": 34.03,
+        "rainfall": 156.4
       },
       "forecast_drivers": [
         {
           "key": "season",
-          "contribution": 1.1008,
+          "contribution": 1.097,
           "month": 12
         },
         {
@@ -45,9 +45,9 @@
         },
         {
           "key": "sea_temperature",
-          "contribution": 0.7463,
-          "anomaly_90d": 0.7178,
-          "anomaly_30d": 0.8471
+          "contribution": 0.7477,
+          "anomaly_90d": 0.719,
+          "anomaly_30d": 0.838
         },
         {
           "key": "enso",
@@ -57,22 +57,22 @@
         },
         {
           "key": "rainfall",
-          "contribution": -0.001,
-          "anomaly_60d": 0.1355,
-          "anomaly_30d": 0.0696
+          "contribution": -0.0074,
+          "anomaly_60d": 0.1946,
+          "anomaly_30d": 0.1682
         }
       ],
       "environmental_data": {
-        "Chlorophyll-a": "0.64 mg/m3",
-        "Temperature": "29.05 \u00b0C",
-        "Salinity (PSU)": "34.01 PSU",
-        "MLD (m)": "23.76 m",
-        "Precipitation": "20.26 mm",
+        "Chlorophyll-a": "0.65 mg/m3",
+        "Temperature": "29.09 \u00b0C",
+        "Salinity (PSU)": "34.03 PSU",
+        "MLD (m)": "21.15 m",
+        "Precipitation": "156.38 mm",
         "NDVI": "0.2057",
-        "U-Wind Speed (m/s)": "-3.92 m/s",
-        "V-Wind Speed (m/s)": "-1.21 m/s",
-        "U-VEL (m/s)": "-0.065 m/s",
-        "V-VEL (m/s)": "0.004 m/s"
+        "U-Wind Speed (m/s)": "-3.79 m/s",
+        "V-Wind Speed (m/s)": "-1.27 m/s",
+        "U-VEL (m/s)": "-0.073 m/s",
+        "V-VEL (m/s)": "-0.005 m/s"
       },
       "data_quality": {
         "quality_score": 0.91,
@@ -86,31 +86,31 @@
         "base_xgboost_probability": 0.854962,
         "sequence_models_probability": null,
         "xgboost_weight_damped": false,
-        "final_probability": 0.254656,
+        "final_probability": 0.252709,
         "final_probability_source": "ensemble",
         "env_model_inputs": {
-          "thetao_roll30": 0.8471,
-          "thetao_roll60": 0.7568,
-          "thetao_roll90": 0.7178,
-          "precip_mm_day_roll30": 0.0696,
-          "precip_mm_day_roll60": 0.1355,
-          "precip_mm_day_roll90": 0.118,
-          "doy_sin": -0.4364,
-          "doy_cos": 0.8998,
+          "thetao_roll30": 0.838,
+          "thetao_roll60": 0.7551,
+          "thetao_roll90": 0.719,
+          "precip_mm_day_roll30": 0.1682,
+          "precip_mm_day_roll60": 0.1946,
+          "precip_mm_day_roll90": 0.1675,
+          "doy_sin": -0.4208,
+          "doy_cos": 0.9071,
           "oni": 2.16,
           "clim_rate": 0.1343,
           "site_rate_365": 0.0
         },
         "env_model_precip_sources": {
-          "imerg": 63,
+          "imerg": 64,
           "missing": 2
         },
         "env_model_trained_through": "2026-10-01",
-        "ensemble_logistic_probability": 0.189339,
+        "ensemble_logistic_probability": 0.188001,
         "ensemble_deep_probabilities": {
-          "lstm": 0.359758,
-          "gru": 0.330574,
-          "transformer": 0.269588
+          "lstm": 0.355196,
+          "gru": 0.331238,
+          "transformer": 0.265815
         },
         "environment_imputation_sources": {
           "CHL": "observed",
@@ -126,16 +126,16 @@
           "vo": "observed"
         },
         "historical_positive_signal": false,
-        "days_since_last_positive": 828,
+        "days_since_last_positive": 829,
         "recent_positive_rate_90d": 0.0,
         "recent_positive_rate_365d": 0.0,
         "cmems_source": "cmems_live",
         "cmems_source_dates": {
-          "thetao": "2026-12-05",
-          "so": "2026-12-05",
-          "currents": "2026-12-05",
-          "mixed_layer": "2026-12-05",
-          "chlorophyll": "2026-12-03"
+          "thetao": "2026-12-06",
+          "so": "2026-12-06",
+          "currents": "2026-12-06",
+          "mixed_layer": "2026-12-06",
+          "chlorophyll": "2026-12-04"
         },
         "gee_available": true,
         "gee_params": [
@@ -147,65 +147,65 @@
       },
       "explanation": "Very low bloom risk; environmental conditions are currently unfavorable for red tide development.",
       "model_inputs": {
-        "CHL": 0.644942,
+        "CHL": 0.648801,
         "NDVI_daily": 0.205749,
-        "mlotst": 23.763441,
-        "precip_mm_day": 20.26,
-        "so": 34.009734,
-        "thetao": 29.05096,
-        "uo": -0.064826,
-        "vo": 0.004427,
-        "wind_speed_ms": 4.098,
-        "wind_u_ms": -3.916,
-        "wind_v_ms": -1.208
+        "mlotst": 21.146798,
+        "precip_mm_day": 156.38,
+        "so": 34.025801,
+        "thetao": 29.088788,
+        "uo": -0.072559,
+        "vo": -0.004973,
+        "wind_speed_ms": 4.001,
+        "wind_u_ms": -3.794,
+        "wind_v_ms": -1.271
       },
       "five_day_forecast": [
         {
           "forecast_day": 1,
-          "date": "2026-12-06",
-          "day_label": "Sun",
+          "date": "2026-12-07",
+          "day_label": "Mon",
           "risk_level": "Very Low Risk",
-          "confidence": "70.8%",
+          "confidence": "71.0%",
           "probability": "Very Low"
         },
         {
           "forecast_day": 2,
-          "date": "2026-12-07",
-          "day_label": "Mon",
+          "date": "2026-12-08",
+          "day_label": "Tue",
           "risk_level": "Very Low Risk",
-          "confidence": "67.3%",
+          "confidence": "67.4%",
           "probability": "Very Low"
         },
         {
           "forecast_day": 3,
-          "date": "2026-12-08",
-          "day_label": "Tue",
+          "date": "2026-12-09",
+          "day_label": "Wed",
           "risk_level": "Very Low Risk",
-          "confidence": "63.9%",
+          "confidence": "64.1%",
           "probability": "Very Low"
         },
         {
           "forecast_day": 4,
-          "date": "2026-12-09",
-          "day_label": "Wed",
+          "date": "2026-12-10",
+          "day_label": "Thu",
           "risk_level": "Very Low Risk",
-          "confidence": "60.7%",
+          "confidence": "60.9%",
           "probability": "Very Low"
         },
         {
           "forecast_day": 5,
-          "date": "2026-12-10",
-          "day_label": "Thu",
+          "date": "2026-12-11",
+          "day_label": "Fri",
           "risk_level": "Very Low Risk",
-          "confidence": "57.7%",
+          "confidence": "57.8%",
           "probability": "Very Low"
         },
         {
           "forecast_day": 6,
-          "date": "2026-12-11",
-          "day_label": "Fri",
+          "date": "2026-12-12",
+          "day_label": "Sat",
           "risk_level": "Very Low Risk",
-          "confidence": "54.8%",
+          "confidence": "54.9%",
           "probability": "Very Low"
         }
       ]
@@ -214,9 +214,9 @@
       "location": "Dumanquillas Bay",
       "latitude": 7.697,
       "longitude": 123.018,
-      "date": "2026-12-05",
+      "date": "2026-12-06",
       "risk_level": "High Risk",
-      "confidence": "88.3%",
+      "confidence": "88.5%",
       "red_tide_probability": "High",
       "recommendations": [
         "HARMFUL ALGAL BLOOM DETECTED",
@@ -224,10 +224,10 @@
         "Wait for official BFAR advisory before resuming activities."
       ],
       "contributing_factors": {
-        "chl-a": 0.475,
-        "sst": 30.2,
-        "salinity": 32.85,
-        "rainfall": 3.3
+        "chl-a": 0.496,
+        "sst": 30.21,
+        "salinity": 32.78,
+        "rainfall": 36.2
       },
       "forecast_drivers": [
         {
@@ -240,14 +240,14 @@
         },
         {
           "key": "season",
-          "contribution": 1.1008,
+          "contribution": 1.097,
           "month": 12
         },
         {
           "key": "sea_temperature",
-          "contribution": 0.485,
-          "anomaly_90d": 0.4741,
-          "anomaly_30d": 0.933
+          "contribution": 0.4928,
+          "anomaly_90d": 0.4821,
+          "anomaly_30d": 0.9408
         },
         {
           "key": "enso",
@@ -257,25 +257,25 @@
         },
         {
           "key": "rainfall",
-          "contribution": 0.0151,
-          "anomaly_60d": -0.4182,
-          "anomaly_30d": -0.426
+          "contribution": 0.0061,
+          "anomaly_60d": -0.4,
+          "anomaly_30d": -0.3898
         }
       ],
       "environmental_data": {
-        "Chlorophyll-a": "0.47 mg/m3",
-        "Temperature": "30.2 \u00b0C",
-        "Salinity (PSU)": "32.85 PSU",
-        "MLD (m)": "11.47 m",
-        "Precipitation": "3.26 mm",
-        "NDVI": "0.7568",
-        "U-Wind Speed (m/s)": "-0.62 m/s",
-        "V-Wind Speed (m/s)": "-0.37 m/s",
-        "U-VEL (m/s)": "-0.094 m/s",
-        "V-VEL (m/s)": "-0.018 m/s"
+        "Chlorophyll-a": "0.5 mg/m3",
+        "Temperature": "30.21 \u00b0C",
+        "Salinity (PSU)": "32.78 PSU",
+        "MLD (m)": "11.31 m",
+        "Precipitation": "36.19 mm",
+        "NDVI": "0.7603",
+        "U-Wind Speed (m/s)": "-0.54 m/s",
+        "V-Wind Speed (m/s)": "-0.34 m/s",
+        "U-VEL (m/s)": "-0.132 m/s",
+        "V-VEL (m/s)": "-0.026 m/s"
       },
       "data_quality": {
-        "quality_score": 0.91,
+        "quality_score": 1.0,
         "confidence_level": "High",
         "critical_features_available": 4,
         "critical_features_total": 4,
@@ -283,34 +283,34 @@
         "environment_data_source": "cmems_gee_merged",
         "environment_imputation_strategy": "Hybrid: Gap-Type Adaptive",
         "forecasting_model": "Ensemble",
-        "base_xgboost_probability": 0.663151,
+        "base_xgboost_probability": 0.669144,
         "sequence_models_probability": null,
         "xgboost_weight_damped": false,
-        "final_probability": 0.883246,
+        "final_probability": 0.884688,
         "final_probability_source": "ensemble",
         "env_model_inputs": {
-          "thetao_roll30": 0.933,
-          "thetao_roll60": 0.5883,
-          "thetao_roll90": 0.4741,
-          "precip_mm_day_roll30": -0.426,
-          "precip_mm_day_roll60": -0.4182,
-          "precip_mm_day_roll90": -0.3294,
-          "doy_sin": -0.4364,
-          "doy_cos": 0.8998,
+          "thetao_roll30": 0.9408,
+          "thetao_roll60": 0.6109,
+          "thetao_roll90": 0.4821,
+          "precip_mm_day_roll30": -0.3898,
+          "precip_mm_day_roll60": -0.4,
+          "precip_mm_day_roll90": -0.3028,
+          "doy_sin": -0.4208,
+          "doy_cos": 0.9071,
           "oni": 2.16,
           "clim_rate": 0.4936,
           "site_rate_365": 1.0
         },
         "env_model_precip_sources": {
-          "imerg": 63,
+          "imerg": 64,
           "missing": 2
         },
         "env_model_trained_through": "2026-10-01",
-        "ensemble_logistic_probability": 0.960018,
+        "ensemble_logistic_probability": 0.959826,
         "ensemble_deep_probabilities": {
-          "lstm": 0.757772,
-          "gru": 0.8727,
-          "transformer": 0.788953
+          "lstm": 0.760961,
+          "gru": 0.875401,
+          "transformer": 0.792291
         },
         "environment_imputation_sources": {
           "CHL": "observed",
@@ -318,7 +318,7 @@
           "so": "observed",
           "precip_mm_day": "observed",
           "mlotst": "observed",
-          "NDVI_daily": "temporal_short_gap",
+          "NDVI_daily": "observed",
           "wind_speed_ms": "observed",
           "wind_u_ms": "observed",
           "wind_v_ms": "observed",
@@ -326,20 +326,22 @@
           "vo": "observed"
         },
         "historical_positive_signal": true,
-        "days_since_last_positive": 65,
+        "days_since_last_positive": 66,
         "recent_positive_rate_90d": 1.0,
         "recent_positive_rate_365d": 1.0,
         "cmems_source": "cmems_live",
         "cmems_source_dates": {
-          "thetao": "2026-12-05",
-          "so": "2026-12-05",
-          "currents": "2026-12-05",
-          "mixed_layer": "2026-12-05",
-          "chlorophyll": "2026-12-03"
+          "thetao": "2026-12-06",
+          "so": "2026-12-06",
+          "currents": "2026-12-06",
+          "mixed_layer": "2026-12-06",
+          "chlorophyll": "2026-12-04"
         },
         "gee_available": true,
         "gee_params": [
           "precip_mm_day",
+          "NDVI_daily",
+          "NDVI_raw",
           "wind_speed_ms",
           "wind_u_ms",
           "wind_v_ms"
@@ -347,65 +349,65 @@
       },
       "explanation": "Moderate bloom risk retained due to persistent recent positive red tide history in this location.",
       "model_inputs": {
-        "CHL": 0.474868,
-        "NDVI_daily": 0.7568,
-        "mlotst": 11.472416,
-        "precip_mm_day": 3.26,
-        "so": 32.845523,
-        "thetao": 30.20167,
-        "uo": -0.093831,
-        "vo": -0.017812,
-        "wind_speed_ms": 0.724,
-        "wind_u_ms": -0.625,
-        "wind_v_ms": -0.367
+        "CHL": 0.496415,
+        "NDVI_daily": 0.7603,
+        "mlotst": 11.312549,
+        "precip_mm_day": 36.19,
+        "so": 32.777006,
+        "thetao": 30.211945,
+        "uo": -0.13201,
+        "vo": -0.025624,
+        "wind_speed_ms": 0.637,
+        "wind_u_ms": -0.539,
+        "wind_v_ms": -0.341
       },
       "five_day_forecast": [
         {
           "forecast_day": 1,
-          "date": "2026-12-06",
-          "day_label": "Sun",
+          "date": "2026-12-07",
+          "day_label": "Mon",
           "risk_level": "High Risk",
-          "confidence": "83.9%",
+          "confidence": "84.0%",
           "probability": "High"
         },
         {
           "forecast_day": 2,
-          "date": "2026-12-07",
-          "day_label": "Mon",
+          "date": "2026-12-08",
+          "day_label": "Tue",
           "risk_level": "High Risk",
-          "confidence": "79.7%",
+          "confidence": "79.8%",
           "probability": "High"
         },
         {
           "forecast_day": 3,
-          "date": "2026-12-08",
-          "day_label": "Tue",
+          "date": "2026-12-09",
+          "day_label": "Wed",
           "risk_level": "High Risk",
-          "confidence": "75.7%",
+          "confidence": "75.9%",
           "probability": "High"
         },
         {
           "forecast_day": 4,
-          "date": "2026-12-09",
-          "day_label": "Wed",
+          "date": "2026-12-10",
+          "day_label": "Thu",
           "risk_level": "Moderate Risk",
-          "confidence": "71.9%",
+          "confidence": "72.1%",
           "probability": "Moderate"
         },
         {
           "forecast_day": 5,
-          "date": "2026-12-10",
-          "day_label": "Thu",
+          "date": "2026-12-11",
+          "day_label": "Fri",
           "risk_level": "Moderate Risk",
-          "confidence": "68.3%",
+          "confidence": "68.5%",
           "probability": "Moderate"
         },
         {
           "forecast_day": 6,
-          "date": "2026-12-11",
-          "day_label": "Fri",
+          "date": "2026-12-12",
+          "day_label": "Sat",
           "risk_level": "Moderate Risk",
-          "confidence": "64.9%",
+          "confidence": "65.0%",
           "probability": "Moderate"
         }
       ]
@@ -414,9 +416,9 @@
       "location": "Gigantes Islands",
       "latitude": 11.5975,
       "longitude": 123.3364,
-      "date": "2026-12-05",
+      "date": "2026-12-06",
       "risk_level": "Very Low Risk",
-      "confidence": "76.3%",
+      "confidence": "76.4%",
       "red_tide_probability": "Very Low",
       "recommendations": [
         "Conditions are favorable.",
@@ -424,15 +426,15 @@
         "Continue regular monitoring."
       ],
       "contributing_factors": {
-        "chl-a": 0.801,
-        "sst": 28.62,
-        "salinity": 34.25,
-        "rainfall": 16.3
+        "chl-a": 0.813,
+        "sst": 28.66,
+        "salinity": 34.26,
+        "rainfall": 18.1
       },
       "forecast_drivers": [
         {
           "key": "season",
-          "contribution": 1.1008,
+          "contribution": 1.097,
           "month": 12
         },
         {
@@ -445,9 +447,9 @@
         },
         {
           "key": "sea_temperature",
-          "contribution": 0.6051,
-          "anomaly_90d": 0.5823,
-          "anomaly_30d": 0.1407
+          "contribution": 0.6038,
+          "anomaly_90d": 0.5809,
+          "anomaly_30d": 0.1281
         },
         {
           "key": "enso",
@@ -457,22 +459,22 @@
         },
         {
           "key": "rainfall",
-          "contribution": 0.0397,
-          "anomaly_60d": -0.192,
-          "anomaly_30d": -0.2921
+          "contribution": 0.0331,
+          "anomaly_60d": -0.1825,
+          "anomaly_30d": -0.2613
         }
       ],
       "environmental_data": {
-        "Chlorophyll-a": "0.8 mg/m3",
-        "Temperature": "28.62 \u00b0C",
-        "Salinity (PSU)": "34.25 PSU",
-        "MLD (m)": "20.59 m",
-        "Precipitation": "16.28 mm",
+        "Chlorophyll-a": "0.81 mg/m3",
+        "Temperature": "28.66 \u00b0C",
+        "Salinity (PSU)": "34.26 PSU",
+        "MLD (m)": "19.8 m",
+        "Precipitation": "18.05 mm",
         "NDVI": "0.3912",
-        "U-Wind Speed (m/s)": "-5.97 m/s",
-        "V-Wind Speed (m/s)": "-2.81 m/s",
-        "U-VEL (m/s)": "-0.147 m/s",
-        "V-VEL (m/s)": "0.04 m/s"
+        "U-Wind Speed (m/s)": "-5.88 m/s",
+        "V-Wind Speed (m/s)": "-2.98 m/s",
+        "U-VEL (m/s)": "-0.145 m/s",
+        "V-VEL (m/s)": "0.043 m/s"
       },
       "data_quality": {
         "quality_score": 0.91,
@@ -486,31 +488,31 @@
         "base_xgboost_probability": 0.951498,
         "sequence_models_probability": null,
         "xgboost_weight_damped": false,
-        "final_probability": 0.236662,
+        "final_probability": 0.236331,
         "final_probability_source": "ensemble",
         "env_model_inputs": {
-          "thetao_roll30": 0.1407,
-          "thetao_roll60": 0.4644,
-          "thetao_roll90": 0.5823,
-          "precip_mm_day_roll30": -0.2921,
-          "precip_mm_day_roll60": -0.192,
-          "precip_mm_day_roll90": -0.1909,
-          "doy_sin": -0.4364,
-          "doy_cos": 0.8998,
+          "thetao_roll30": 0.1281,
+          "thetao_roll60": 0.457,
+          "thetao_roll90": 0.5809,
+          "precip_mm_day_roll30": -0.2613,
+          "precip_mm_day_roll60": -0.1825,
+          "precip_mm_day_roll90": -0.1753,
+          "doy_sin": -0.4208,
+          "doy_cos": 0.9071,
           "oni": 2.16,
           "clim_rate": 0.2611,
           "site_rate_365": 0.0
         },
         "env_model_precip_sources": {
-          "imerg": 63,
+          "imerg": 64,
           "missing": 2
         },
         "env_model_trained_through": "2026-10-01",
-        "ensemble_logistic_probability": 0.168378,
+        "ensemble_logistic_probability": 0.166748,
         "ensemble_deep_probabilities": {
-          "lstm": 0.318231,
-          "gru": 0.316629,
-          "transformer": 0.279979
+          "lstm": 0.319223,
+          "gru": 0.316101,
+          "transformer": 0.282418
         },
         "environment_imputation_sources": {
           "CHL": "observed",
@@ -526,16 +528,16 @@
           "vo": "observed"
         },
         "historical_positive_signal": false,
-        "days_since_last_positive": 1081,
+        "days_since_last_positive": 1082,
         "recent_positive_rate_90d": 0.0,
         "recent_positive_rate_365d": 0.0,
         "cmems_source": "cmems_live",
         "cmems_source_dates": {
-          "thetao": "2026-12-05",
-          "so": "2026-12-05",
-          "currents": "2026-12-05",
-          "mixed_layer": "2026-12-05",
-          "chlorophyll": "2026-12-03"
+          "thetao": "2026-12-06",
+          "so": "2026-12-06",
+          "currents": "2026-12-06",
+          "mixed_layer": "2026-12-06",
+          "chlorophyll": "2026-12-04"
         },
         "gee_available": true,
         "gee_params": [
@@ -547,63 +549,63 @@
       },
       "explanation": "Very low bloom risk; environmental conditions are currently unfavorable for red tide development.",
       "model_inputs": {
-        "CHL": 0.801081,
+        "CHL": 0.812722,
         "NDVI_daily": 0.3912,
-        "mlotst": 20.586557,
-        "precip_mm_day": 16.28,
-        "so": 34.254024,
-        "thetao": 28.623155,
-        "uo": -0.146972,
-        "vo": 0.039757,
-        "wind_speed_ms": 6.603,
-        "wind_u_ms": -5.974,
-        "wind_v_ms": -2.812
+        "mlotst": 19.797506,
+        "precip_mm_day": 18.05,
+        "so": 34.263898,
+        "thetao": 28.66486,
+        "uo": -0.14492,
+        "vo": 0.04266,
+        "wind_speed_ms": 6.598,
+        "wind_u_ms": -5.885,
+        "wind_v_ms": -2.983
       },
       "five_day_forecast": [
         {
           "forecast_day": 1,
-          "date": "2026-12-06",
-          "day_label": "Sun",
+          "date": "2026-12-07",
+          "day_label": "Mon",
           "risk_level": "Very Low Risk",
           "confidence": "72.5%",
           "probability": "Very Low"
         },
         {
           "forecast_day": 2,
-          "date": "2026-12-07",
-          "day_label": "Mon",
+          "date": "2026-12-08",
+          "day_label": "Tue",
           "risk_level": "Very Low Risk",
           "confidence": "68.9%",
           "probability": "Very Low"
         },
         {
           "forecast_day": 3,
-          "date": "2026-12-08",
-          "day_label": "Tue",
+          "date": "2026-12-09",
+          "day_label": "Wed",
           "risk_level": "Very Low Risk",
-          "confidence": "65.4%",
+          "confidence": "65.5%",
           "probability": "Very Low"
         },
         {
           "forecast_day": 4,
-          "date": "2026-12-09",
-          "day_label": "Wed",
+          "date": "2026-12-10",
+          "day_label": "Thu",
           "risk_level": "Very Low Risk",
           "confidence": "62.2%",
           "probability": "Very Low"
         },
         {
           "forecast_day": 5,
-          "date": "2026-12-10",
-          "day_label": "Thu",
+          "date": "2026-12-11",
+          "day_label": "Fri",
           "risk_level": "Very Low Risk",
           "confidence": "59.1%",
           "probability": "Very Low"
         },
         {
           "forecast_day": 6,
-          "date": "2026-12-11",
-          "day_label": "Fri",
+          "date": "2026-12-12",
+          "day_label": "Sat",
           "risk_level": "Very Low Risk",
           "confidence": "56.1%",
           "probability": "Very Low"
@@ -614,7 +616,7 @@
       "location": "Matarinao Bay",
       "latitude": 11.23,
       "longitude": 125.55,
-      "date": "2026-12-05",
+      "date": "2026-12-06",
       "risk_level": "High Risk",
       "confidence": "74.6%",
       "red_tide_probability": "High",
@@ -624,10 +626,10 @@
         "Wait for official BFAR advisory before resuming activities."
       ],
       "contributing_factors": {
-        "chl-a": 0.201,
-        "sst": 28.92,
-        "salinity": 34.05,
-        "rainfall": 10.0
+        "chl-a": 0.208,
+        "sst": 28.93,
+        "salinity": 34.06,
+        "rainfall": 75.9
       },
       "forecast_drivers": [
         {
@@ -640,14 +642,14 @@
         },
         {
           "key": "season",
-          "contribution": 1.1008,
+          "contribution": 1.097,
           "month": 12
         },
         {
           "key": "sea_temperature",
-          "contribution": 0.5286,
-          "anomaly_90d": 0.5137,
-          "anomaly_30d": 0.2701
+          "contribution": 0.526,
+          "anomaly_90d": 0.5106,
+          "anomaly_30d": 0.2383
         },
         {
           "key": "enso",
@@ -657,22 +659,22 @@
         },
         {
           "key": "rainfall",
-          "contribution": -0.0379,
-          "anomaly_60d": 0.0767,
-          "anomaly_30d": 0.0497
+          "contribution": -0.0357,
+          "anomaly_60d": 0.134,
+          "anomaly_30d": 0.1405
         }
       ],
       "environmental_data": {
-        "Chlorophyll-a": "0.2 mg/m3",
-        "Temperature": "28.92 \u00b0C",
-        "Salinity (PSU)": "34.05 PSU",
-        "MLD (m)": "26.57 m",
-        "Precipitation": "10.02 mm",
+        "Chlorophyll-a": "0.21 mg/m3",
+        "Temperature": "28.93 \u00b0C",
+        "Salinity (PSU)": "34.06 PSU",
+        "MLD (m)": "23.78 m",
+        "Precipitation": "75.93 mm",
         "NDVI": "-0.1604",
-        "U-Wind Speed (m/s)": "-6.62 m/s",
-        "V-Wind Speed (m/s)": "-2.02 m/s",
-        "U-VEL (m/s)": "-0.085 m/s",
-        "V-VEL (m/s)": "0.011 m/s"
+        "U-Wind Speed (m/s)": "-6.41 m/s",
+        "V-Wind Speed (m/s)": "-2.16 m/s",
+        "U-VEL (m/s)": "-0.083 m/s",
+        "V-VEL (m/s)": "-0.024 m/s"
       },
       "data_quality": {
         "quality_score": 0.91,
@@ -683,34 +685,34 @@
         "environment_data_source": "cmems_gee_merged",
         "environment_imputation_strategy": "Hybrid: Gap-Type Adaptive",
         "forecasting_model": "Ensemble",
-        "base_xgboost_probability": 0.897743,
+        "base_xgboost_probability": 0.907869,
         "sequence_models_probability": null,
         "xgboost_weight_damped": false,
-        "final_probability": 0.746064,
+        "final_probability": 0.74609,
         "final_probability_source": "ensemble",
         "env_model_inputs": {
-          "thetao_roll30": 0.2701,
-          "thetao_roll60": 0.4855,
-          "thetao_roll90": 0.5137,
-          "precip_mm_day_roll30": 0.0497,
-          "precip_mm_day_roll60": 0.0767,
-          "precip_mm_day_roll90": 0.1323,
-          "doy_sin": -0.4364,
-          "doy_cos": 0.8998,
+          "thetao_roll30": 0.2383,
+          "thetao_roll60": 0.4656,
+          "thetao_roll90": 0.5106,
+          "precip_mm_day_roll30": 0.1405,
+          "precip_mm_day_roll60": 0.134,
+          "precip_mm_day_roll90": 0.1666,
+          "doy_sin": -0.4208,
+          "doy_cos": 0.9071,
           "oni": 2.16,
           "clim_rate": 0.6401,
           "site_rate_365": 0.6822
         },
         "env_model_precip_sources": {
-          "imerg": 63,
+          "imerg": 64,
           "missing": 2
         },
         "env_model_trained_through": "2026-10-01",
-        "ensemble_logistic_probability": 0.822244,
+        "ensemble_logistic_probability": 0.821635,
         "ensemble_deep_probabilities": {
-          "lstm": 0.660999,
-          "gru": 0.752721,
-          "transformer": 0.59593
+          "lstm": 0.65193,
+          "gru": 0.753438,
+          "transformer": 0.606267
         },
         "environment_imputation_sources": {
           "CHL": "observed",
@@ -726,16 +728,16 @@
           "vo": "observed"
         },
         "historical_positive_signal": true,
-        "days_since_last_positive": 65,
+        "days_since_last_positive": 66,
         "recent_positive_rate_90d": 1.0,
         "recent_positive_rate_365d": 1.0,
         "cmems_source": "cmems_live",
         "cmems_source_dates": {
-          "thetao": "2026-12-05",
-          "so": "2026-12-05",
-          "currents": "2026-12-05",
-          "mixed_layer": "2026-12-05",
-          "chlorophyll": "2026-12-03"
+          "thetao": "2026-12-06",
+          "so": "2026-12-06",
+          "currents": "2026-12-06",
+          "mixed_layer": "2026-12-06",
+          "chlorophyll": "2026-12-04"
         },
         "gee_available": true,
         "gee_params": [
@@ -747,63 +749,63 @@
       },
       "explanation": "Moderate bloom risk retained due to persistent recent positive red tide history in this location.",
       "model_inputs": {
-        "CHL": 0.200559,
+        "CHL": 0.207824,
         "NDVI_daily": -0.1604,
-        "mlotst": 26.56525,
-        "precip_mm_day": 10.02,
-        "so": 34.049352,
-        "thetao": 28.924399,
-        "uo": -0.085235,
-        "vo": 0.010714,
-        "wind_speed_ms": 6.926,
-        "wind_u_ms": -6.625,
-        "wind_v_ms": -2.02
+        "mlotst": 23.782642,
+        "precip_mm_day": 75.93,
+        "so": 34.057472,
+        "thetao": 28.92755,
+        "uo": -0.082646,
+        "vo": -0.024054,
+        "wind_speed_ms": 6.763,
+        "wind_u_ms": -6.407,
+        "wind_v_ms": -2.164
       },
       "five_day_forecast": [
         {
           "forecast_day": 1,
-          "date": "2026-12-06",
-          "day_label": "Sun",
+          "date": "2026-12-07",
+          "day_label": "Mon",
           "risk_level": "High Risk",
           "confidence": "70.9%",
           "probability": "High"
         },
         {
           "forecast_day": 2,
-          "date": "2026-12-07",
-          "day_label": "Mon",
+          "date": "2026-12-08",
+          "day_label": "Tue",
           "risk_level": "High Risk",
           "confidence": "67.3%",
           "probability": "High"
         },
         {
           "forecast_day": 3,
-          "date": "2026-12-08",
-          "day_label": "Tue",
+          "date": "2026-12-09",
+          "day_label": "Wed",
           "risk_level": "Moderate Risk",
           "confidence": "64.0%",
           "probability": "Moderate"
         },
         {
           "forecast_day": 4,
-          "date": "2026-12-09",
-          "day_label": "Wed",
+          "date": "2026-12-10",
+          "day_label": "Thu",
           "risk_level": "Moderate Risk",
           "confidence": "60.8%",
           "probability": "Moderate"
         },
         {
           "forecast_day": 5,
-          "date": "2026-12-10",
-          "day_label": "Thu",
+          "date": "2026-12-11",
+          "day_label": "Fri",
           "risk_level": "Low Risk",
           "confidence": "57.7%",
           "probability": "Low"
         },
         {
           "forecast_day": 6,
-          "date": "2026-12-11",
-          "day_label": "Fri",
+          "date": "2026-12-12",
+          "day_label": "Sat",
           "risk_level": "Low Risk",
           "confidence": "54.8%",
           "probability": "Low"
@@ -814,7 +816,7 @@
       "location": "Milagros (Masbate)",
       "latitude": 12.2182,
       "longitude": 123.5094,
-      "date": "2026-12-05",
+      "date": "2026-12-06",
       "risk_level": "Low Risk",
       "confidence": "56.6%",
       "red_tide_probability": "Low",
@@ -824,15 +826,15 @@
         "Continue regular monitoring."
       ],
       "contributing_factors": {
-        "chl-a": 0.653,
-        "sst": 28.4,
-        "salinity": 34.4,
-        "rainfall": 33.9
+        "chl-a": 0.68,
+        "sst": 28.41,
+        "salinity": 34.41,
+        "rainfall": 24.9
       },
       "forecast_drivers": [
         {
           "key": "season",
-          "contribution": 1.1008,
+          "contribution": 1.097,
           "month": 12
         },
         {
@@ -851,28 +853,28 @@
         },
         {
           "key": "sea_temperature",
-          "contribution": 0.2959,
-          "anomaly_90d": 0.2935,
-          "anomaly_30d": 0.0773
+          "contribution": 0.2983,
+          "anomaly_90d": 0.2953,
+          "anomaly_30d": 0.0608
         },
         {
           "key": "rainfall",
-          "contribution": -0.0041,
-          "anomaly_60d": -0.1555,
-          "anomaly_30d": -0.0836
+          "contribution": -0.0134,
+          "anomaly_60d": -0.1492,
+          "anomaly_30d": -0.0489
         }
       ],
       "environmental_data": {
-        "Chlorophyll-a": "0.65 mg/m3",
-        "Temperature": "28.4 \u00b0C",
-        "Salinity (PSU)": "34.4 PSU",
-        "MLD (m)": "19.25 m",
-        "Precipitation": "33.94 mm",
+        "Chlorophyll-a": "0.68 mg/m3",
+        "Temperature": "28.41 \u00b0C",
+        "Salinity (PSU)": "34.41 PSU",
+        "MLD (m)": "19.18 m",
+        "Precipitation": "24.87 mm",
         "NDVI": "0.7412",
-        "U-Wind Speed (m/s)": "-4.8 m/s",
-        "V-Wind Speed (m/s)": "-2.75 m/s",
-        "U-VEL (m/s)": "-0.185 m/s",
-        "V-VEL (m/s)": "0.044 m/s"
+        "U-Wind Speed (m/s)": "-4.76 m/s",
+        "V-Wind Speed (m/s)": "-2.85 m/s",
+        "U-VEL (m/s)": "-0.184 m/s",
+        "V-VEL (m/s)": "0.04 m/s"
       },
       "data_quality": {
         "quality_score": 0.91,
@@ -886,31 +888,31 @@
         "base_xgboost_probability": 0.807324,
         "sequence_models_probability": null,
         "xgboost_weight_damped": false,
-        "final_probability": 0.434468,
+        "final_probability": 0.434131,
         "final_probability_source": "ensemble",
         "env_model_inputs": {
-          "thetao_roll30": 0.0773,
-          "thetao_roll60": 0.2269,
-          "thetao_roll90": 0.2935,
-          "precip_mm_day_roll30": -0.0836,
-          "precip_mm_day_roll60": -0.1555,
-          "precip_mm_day_roll90": -0.1117,
-          "doy_sin": -0.4364,
-          "doy_cos": 0.8998,
+          "thetao_roll30": 0.0608,
+          "thetao_roll60": 0.2181,
+          "thetao_roll90": 0.2953,
+          "precip_mm_day_roll30": -0.0489,
+          "precip_mm_day_roll60": -0.1492,
+          "precip_mm_day_roll90": -0.0949,
+          "doy_sin": -0.4208,
+          "doy_cos": 0.9071,
           "oni": 2.16,
           "clim_rate": 0.1802,
           "site_rate_365": 0.3342
         },
         "env_model_precip_sources": {
-          "imerg": 63,
+          "imerg": 64,
           "missing": 2
         },
         "env_model_trained_through": "2026-10-01",
-        "ensemble_logistic_probability": 0.437188,
+        "ensemble_logistic_probability": 0.434576,
         "ensemble_deep_probabilities": {
-          "lstm": 0.312105,
-          "gru": 0.496448,
-          "transformer": 0.48669
+          "lstm": 0.311539,
+          "gru": 0.497064,
+          "transformer": 0.492453
         },
         "environment_imputation_sources": {
           "CHL": "observed",
@@ -926,16 +928,16 @@
           "vo": "observed"
         },
         "historical_positive_signal": false,
-        "days_since_last_positive": 545,
+        "days_since_last_positive": 546,
         "recent_positive_rate_90d": 0.0,
         "recent_positive_rate_365d": 0.0,
         "cmems_source": "cmems_live",
         "cmems_source_dates": {
-          "thetao": "2026-12-05",
-          "so": "2026-12-05",
-          "currents": "2026-12-05",
-          "mixed_layer": "2026-12-05",
-          "chlorophyll": "2026-12-03"
+          "thetao": "2026-12-06",
+          "so": "2026-12-06",
+          "currents": "2026-12-06",
+          "mixed_layer": "2026-12-06",
+          "chlorophyll": "2026-12-04"
         },
         "gee_available": true,
         "gee_params": [
@@ -947,63 +949,63 @@
       },
       "explanation": "Low bloom risk under current environmental conditions, but routine monitoring is still advised.",
       "model_inputs": {
-        "CHL": 0.652839,
+        "CHL": 0.680383,
         "NDVI_daily": 0.7412,
-        "mlotst": 19.250152,
-        "precip_mm_day": 33.94,
-        "so": 34.399363,
-        "thetao": 28.399113,
-        "uo": -0.185465,
-        "vo": 0.044256,
-        "wind_speed_ms": 5.531,
-        "wind_u_ms": -4.796,
-        "wind_v_ms": -2.755
+        "mlotst": 19.175875,
+        "precip_mm_day": 24.87,
+        "so": 34.410714,
+        "thetao": 28.411018,
+        "uo": -0.184056,
+        "vo": 0.039543,
+        "wind_speed_ms": 5.551,
+        "wind_u_ms": -4.762,
+        "wind_v_ms": -2.854
       },
       "five_day_forecast": [
         {
           "forecast_day": 1,
-          "date": "2026-12-06",
-          "day_label": "Sun",
+          "date": "2026-12-07",
+          "day_label": "Mon",
           "risk_level": "Low Risk",
-          "confidence": "53.7%",
+          "confidence": "53.8%",
           "probability": "Low"
         },
         {
           "forecast_day": 2,
-          "date": "2026-12-07",
-          "day_label": "Mon",
+          "date": "2026-12-08",
+          "day_label": "Tue",
           "risk_level": "Low Risk",
-          "confidence": "51.0%",
+          "confidence": "51.1%",
           "probability": "Low"
         },
         {
           "forecast_day": 3,
-          "date": "2026-12-08",
-          "day_label": "Tue",
+          "date": "2026-12-09",
+          "day_label": "Wed",
           "risk_level": "Very Low Risk",
           "confidence": "48.5%",
           "probability": "Very Low"
         },
         {
           "forecast_day": 4,
-          "date": "2026-12-09",
-          "day_label": "Wed",
+          "date": "2026-12-10",
+          "day_label": "Thu",
           "risk_level": "Very Low Risk",
           "confidence": "46.1%",
           "probability": "Very Low"
         },
         {
           "forecast_day": 5,
-          "date": "2026-12-10",
-          "day_label": "Thu",
+          "date": "2026-12-11",
+          "day_label": "Fri",
           "risk_level": "Very Low Risk",
           "confidence": "43.8%",
           "probability": "Very Low"
         },
         {
           "forecast_day": 6,
-          "date": "2026-12-11",
-          "day_label": "Fri",
+          "date": "2026-12-12",
+          "day_label": "Sat",
           "risk_level": "Very Low Risk",
           "confidence": "41.6%",
           "probability": "Very Low"
@@ -1014,7 +1016,7 @@
       "location": "Pilar",
       "latitude": 11.504,
       "longitude": 122.941,
-      "date": "2026-12-05",
+      "date": "2026-12-06",
       "risk_level": "Very Low Risk",
       "confidence": "76.8%",
       "red_tide_probability": "Very Low",
@@ -1024,15 +1026,15 @@
         "Continue regular monitoring."
       ],
       "contributing_factors": {
-        "chl-a": 0.891,
-        "sst": 28.65,
+        "chl-a": 0.857,
+        "sst": 28.71,
         "salinity": 34.03,
-        "rainfall": 14.0
+        "rainfall": 25.2
       },
       "forecast_drivers": [
         {
           "key": "season",
-          "contribution": 1.1008,
+          "contribution": 1.097,
           "month": 12
         },
         {
@@ -1045,9 +1047,9 @@
         },
         {
           "key": "sea_temperature",
-          "contribution": 0.504,
-          "anomaly_90d": 0.4875,
-          "anomaly_30d": 0.1172
+          "contribution": 0.5015,
+          "anomaly_90d": 0.485,
+          "anomaly_30d": 0.0997
         },
         {
           "key": "enso",
@@ -1057,22 +1059,22 @@
         },
         {
           "key": "rainfall",
-          "contribution": 0.0591,
-          "anomaly_60d": -0.2576,
-          "anomaly_30d": -0.3163
+          "contribution": 0.0526,
+          "anomaly_60d": -0.2494,
+          "anomaly_30d": -0.2575
         }
       ],
       "environmental_data": {
-        "Chlorophyll-a": "0.89 mg/m3",
-        "Temperature": "28.65 \u00b0C",
+        "Chlorophyll-a": "0.86 mg/m3",
+        "Temperature": "28.71 \u00b0C",
         "Salinity (PSU)": "34.03 PSU",
-        "MLD (m)": "21.15 m",
-        "Precipitation": "14.03 mm",
+        "MLD (m)": "19.44 m",
+        "Precipitation": "25.16 mm",
         "NDVI": "0.0966",
-        "U-Wind Speed (m/s)": "-4.0 m/s",
-        "V-Wind Speed (m/s)": "-1.66 m/s",
-        "U-VEL (m/s)": "-0.135 m/s",
-        "V-VEL (m/s)": "0.043 m/s"
+        "U-Wind Speed (m/s)": "-3.91 m/s",
+        "V-Wind Speed (m/s)": "-1.76 m/s",
+        "U-VEL (m/s)": "-0.131 m/s",
+        "V-VEL (m/s)": "0.045 m/s"
       },
       "data_quality": {
         "quality_score": 0.91,
@@ -1086,31 +1088,31 @@
         "base_xgboost_probability": 0.892806,
         "sequence_models_probability": null,
         "xgboost_weight_damped": false,
-        "final_probability": 0.232271,
+        "final_probability": 0.232325,
         "final_probability_source": "ensemble",
         "env_model_inputs": {
-          "thetao_roll30": 0.1172,
-          "thetao_roll60": 0.379,
-          "thetao_roll90": 0.4875,
-          "precip_mm_day_roll30": -0.3163,
-          "precip_mm_day_roll60": -0.2576,
-          "precip_mm_day_roll90": -0.2786,
-          "doy_sin": -0.4364,
-          "doy_cos": 0.8998,
+          "thetao_roll30": 0.0997,
+          "thetao_roll60": 0.3697,
+          "thetao_roll90": 0.485,
+          "precip_mm_day_roll30": -0.2575,
+          "precip_mm_day_roll60": -0.2494,
+          "precip_mm_day_roll90": -0.268,
+          "doy_sin": -0.4208,
+          "doy_cos": 0.9071,
           "oni": 2.16,
           "clim_rate": 0.1975,
           "site_rate_365": 0.0
         },
         "env_model_precip_sources": {
-          "imerg": 63,
+          "imerg": 64,
           "missing": 2
         },
         "env_model_trained_through": "2026-10-01",
-        "ensemble_logistic_probability": 0.160078,
+        "ensemble_logistic_probability": 0.158372,
         "ensemble_deep_probabilities": {
-          "lstm": 0.310786,
-          "gru": 0.312171,
-          "transformer": 0.290432
+          "lstm": 0.313223,
+          "gru": 0.312972,
+          "transformer": 0.29264
         },
         "environment_imputation_sources": {
           "CHL": "observed",
@@ -1126,16 +1128,16 @@
           "vo": "observed"
         },
         "historical_positive_signal": false,
-        "days_since_last_positive": 1101,
+        "days_since_last_positive": 1102,
         "recent_positive_rate_90d": 0.0,
         "recent_positive_rate_365d": 0.0,
         "cmems_source": "cmems_live",
         "cmems_source_dates": {
-          "thetao": "2026-12-05",
-          "so": "2026-12-05",
-          "currents": "2026-12-05",
-          "mixed_layer": "2026-12-05",
-          "chlorophyll": "2026-12-03"
+          "thetao": "2026-12-06",
+          "so": "2026-12-06",
+          "currents": "2026-12-06",
+          "mixed_layer": "2026-12-06",
+          "chlorophyll": "2026-12-04"
         },
         "gee_available": true,
         "gee_params": [
@@ -1147,63 +1149,63 @@
       },
       "explanation": "Very low bloom risk; environmental conditions are currently unfavorable for red tide development.",
       "model_inputs": {
-        "CHL": 0.890751,
+        "CHL": 0.857393,
         "NDVI_daily": 0.0966,
-        "mlotst": 21.149333,
-        "precip_mm_day": 14.03,
-        "so": 34.027906,
-        "thetao": 28.651209,
-        "uo": -0.134861,
-        "vo": 0.042761,
-        "wind_speed_ms": 4.333,
-        "wind_u_ms": -4.002,
-        "wind_v_ms": -1.661
+        "mlotst": 19.443799,
+        "precip_mm_day": 25.16,
+        "so": 34.031849,
+        "thetao": 28.710461,
+        "uo": -0.130776,
+        "vo": 0.044844,
+        "wind_speed_ms": 4.287,
+        "wind_u_ms": -3.909,
+        "wind_v_ms": -1.761
       },
       "five_day_forecast": [
         {
           "forecast_day": 1,
-          "date": "2026-12-06",
-          "day_label": "Sun",
+          "date": "2026-12-07",
+          "day_label": "Mon",
           "risk_level": "Very Low Risk",
           "confidence": "72.9%",
           "probability": "Very Low"
         },
         {
           "forecast_day": 2,
-          "date": "2026-12-07",
-          "day_label": "Mon",
+          "date": "2026-12-08",
+          "day_label": "Tue",
           "risk_level": "Very Low Risk",
           "confidence": "69.3%",
           "probability": "Very Low"
         },
         {
           "forecast_day": 3,
-          "date": "2026-12-08",
-          "day_label": "Tue",
+          "date": "2026-12-09",
+          "day_label": "Wed",
           "risk_level": "Very Low Risk",
           "confidence": "65.8%",
           "probability": "Very Low"
         },
         {
           "forecast_day": 4,
-          "date": "2026-12-09",
-          "day_label": "Wed",
+          "date": "2026-12-10",
+          "day_label": "Thu",
           "risk_level": "Very Low Risk",
           "confidence": "62.5%",
           "probability": "Very Low"
         },
         {
           "forecast_day": 5,
-          "date": "2026-12-10",
-          "day_label": "Thu",
+          "date": "2026-12-11",
+          "day_label": "Fri",
           "risk_level": "Very Low Risk",
           "confidence": "59.4%",
           "probability": "Very Low"
         },
         {
           "forecast_day": 6,
-          "date": "2026-12-11",
-          "day_label": "Fri",
+          "date": "2026-12-12",
+          "day_label": "Sat",
           "risk_level": "Very Low Risk",
           "confidence": "56.4%",
           "probability": "Very Low"
@@ -1214,7 +1216,7 @@
       "location": "President Roxas",
       "latitude": 11.496,
       "longitude": 122.914,
-      "date": "2026-12-05",
+      "date": "2026-12-06",
       "risk_level": "Very Low Risk",
       "confidence": "75.8%",
       "red_tide_probability": "Very Low",
@@ -1224,15 +1226,15 @@
         "Continue regular monitoring."
       ],
       "contributing_factors": {
-        "chl-a": 0.877,
-        "sst": 28.66,
-        "salinity": 33.9,
-        "rainfall": 16.5
+        "chl-a": 0.841,
+        "sst": 28.73,
+        "salinity": 33.91,
+        "rainfall": 25.0
       },
       "forecast_drivers": [
         {
           "key": "season",
-          "contribution": 1.1008,
+          "contribution": 1.097,
           "month": 12
         },
         {
@@ -1245,9 +1247,9 @@
         },
         {
           "key": "sea_temperature",
-          "contribution": 0.5402,
-          "anomaly_90d": 0.5203,
-          "anomaly_30d": 0.1718
+          "contribution": 0.5393,
+          "anomaly_90d": 0.5192,
+          "anomaly_30d": 0.1591
         },
         {
           "key": "enso",
@@ -1257,22 +1259,22 @@
         },
         {
           "key": "rainfall",
-          "contribution": 0.0552,
-          "anomaly_60d": -0.2858,
-          "anomaly_30d": -0.3433
+          "contribution": 0.0491,
+          "anomaly_60d": -0.2765,
+          "anomaly_30d": -0.2842
         }
       ],
       "environmental_data": {
-        "Chlorophyll-a": "0.88 mg/m3",
-        "Temperature": "28.66 \u00b0C",
-        "Salinity (PSU)": "33.9 PSU",
-        "MLD (m)": "19.47 m",
-        "Precipitation": "16.54 mm",
+        "Chlorophyll-a": "0.84 mg/m3",
+        "Temperature": "28.73 \u00b0C",
+        "Salinity (PSU)": "33.91 PSU",
+        "MLD (m)": "17.68 m",
+        "Precipitation": "24.98 mm",
         "NDVI": "0.2037",
-        "U-Wind Speed (m/s)": "-3.6 m/s",
-        "V-Wind Speed (m/s)": "-1.88 m/s",
-        "U-VEL (m/s)": "-0.131 m/s",
-        "V-VEL (m/s)": "0.034 m/s"
+        "U-Wind Speed (m/s)": "-3.48 m/s",
+        "V-Wind Speed (m/s)": "-1.96 m/s",
+        "U-VEL (m/s)": "-0.127 m/s",
+        "V-VEL (m/s)": "0.036 m/s"
       },
       "data_quality": {
         "quality_score": 0.91,
@@ -1286,31 +1288,31 @@
         "base_xgboost_probability": 0.83494,
         "sequence_models_probability": null,
         "xgboost_weight_damped": false,
-        "final_probability": 0.242272,
+        "final_probability": 0.242397,
         "final_probability_source": "ensemble",
         "env_model_inputs": {
-          "thetao_roll30": 0.1718,
-          "thetao_roll60": 0.3951,
-          "thetao_roll90": 0.5203,
-          "precip_mm_day_roll30": -0.3433,
-          "precip_mm_day_roll60": -0.2858,
-          "precip_mm_day_roll90": -0.2929,
-          "doy_sin": -0.4364,
-          "doy_cos": 0.8998,
+          "thetao_roll30": 0.1591,
+          "thetao_roll60": 0.3858,
+          "thetao_roll90": 0.5192,
+          "precip_mm_day_roll30": -0.2842,
+          "precip_mm_day_roll60": -0.2765,
+          "precip_mm_day_roll90": -0.2823,
+          "doy_sin": -0.4208,
+          "doy_cos": 0.9071,
           "oni": 2.16,
           "clim_rate": 0.1433,
           "site_rate_365": 0.0
         },
         "env_model_precip_sources": {
-          "imerg": 63,
+          "imerg": 64,
           "missing": 2
         },
         "env_model_trained_through": "2026-10-01",
-        "ensemble_logistic_probability": 0.166973,
+        "ensemble_logistic_probability": 0.165491,
         "ensemble_deep_probabilities": {
-          "lstm": 0.323829,
-          "gru": 0.321667,
-          "transformer": 0.307216
+          "lstm": 0.325575,
+          "gru": 0.32249,
+          "transformer": 0.309844
         },
         "environment_imputation_sources": {
           "CHL": "observed",
@@ -1326,16 +1328,16 @@
           "vo": "observed"
         },
         "historical_positive_signal": false,
-        "days_since_last_positive": 1101,
+        "days_since_last_positive": 1102,
         "recent_positive_rate_90d": 0.0,
         "recent_positive_rate_365d": 0.0,
         "cmems_source": "cmems_live",
         "cmems_source_dates": {
-          "thetao": "2026-12-05",
-          "so": "2026-12-05",
-          "currents": "2026-12-05",
-          "mixed_layer": "2026-12-05",
-          "chlorophyll": "2026-12-03"
+          "thetao": "2026-12-06",
+          "so": "2026-12-06",
+          "currents": "2026-12-06",
+          "mixed_layer": "2026-12-06",
+          "chlorophyll": "2026-12-04"
         },
         "gee_available": true,
         "gee_params": [
@@ -1347,63 +1349,63 @@
       },
       "explanation": "Very low bloom risk; environmental conditions are currently unfavorable for red tide development.",
       "model_inputs": {
-        "CHL": 0.876581,
+        "CHL": 0.840996,
         "NDVI_daily": 0.2037,
-        "mlotst": 19.472854,
-        "precip_mm_day": 16.54,
-        "so": 33.901544,
-        "thetao": 28.65888,
-        "uo": -0.131203,
-        "vo": 0.03394,
-        "wind_speed_ms": 4.055,
-        "wind_u_ms": -3.595,
-        "wind_v_ms": -1.876
+        "mlotst": 17.682489,
+        "precip_mm_day": 24.98,
+        "so": 33.905526,
+        "thetao": 28.725252,
+        "uo": -0.126678,
+        "vo": 0.035969,
+        "wind_speed_ms": 3.996,
+        "wind_u_ms": -3.485,
+        "wind_v_ms": -1.955
       },
       "five_day_forecast": [
         {
           "forecast_day": 1,
-          "date": "2026-12-06",
-          "day_label": "Sun",
+          "date": "2026-12-07",
+          "day_label": "Mon",
           "risk_level": "Very Low Risk",
           "confidence": "72.0%",
           "probability": "Very Low"
         },
         {
           "forecast_day": 2,
-          "date": "2026-12-07",
-          "day_label": "Mon",
+          "date": "2026-12-08",
+          "day_label": "Tue",
           "risk_level": "Very Low Risk",
           "confidence": "68.4%",
           "probability": "Very Low"
         },
         {
           "forecast_day": 3,
-          "date": "2026-12-08",
-          "day_label": "Tue",
+          "date": "2026-12-09",
+          "day_label": "Wed",
           "risk_level": "Very Low Risk",
           "confidence": "65.0%",
           "probability": "Very Low"
         },
         {
           "forecast_day": 4,
-          "date": "2026-12-09",
-          "day_label": "Wed",
+          "date": "2026-12-10",
+          "day_label": "Thu",
           "risk_level": "Very Low Risk",
           "confidence": "61.7%",
           "probability": "Very Low"
         },
         {
           "forecast_day": 5,
-          "date": "2026-12-10",
-          "day_label": "Thu",
+          "date": "2026-12-11",
+          "day_label": "Fri",
           "risk_level": "Very Low Risk",
           "confidence": "58.6%",
           "probability": "Very Low"
         },
         {
           "forecast_day": 6,
-          "date": "2026-12-11",
-          "day_label": "Fri",
+          "date": "2026-12-12",
+          "day_label": "Sat",
           "risk_level": "Very Low Risk",
           "confidence": "55.7%",
           "probability": "Very Low"
@@ -1414,7 +1416,7 @@
       "location": "Roxas City",
       "latitude": 11.5853,
       "longitude": 122.7511,
-      "date": "2026-12-05",
+      "date": "2026-12-06",
       "risk_level": "Very Low Risk",
       "confidence": "75.1%",
       "red_tide_probability": "Very Low",
@@ -1424,15 +1426,15 @@
         "Continue regular monitoring."
       ],
       "contributing_factors": {
-        "chl-a": 0.809,
-        "sst": 28.66,
+        "chl-a": 0.762,
+        "sst": 28.73,
         "salinity": 33.86,
-        "rainfall": 31.1
+        "rainfall": 30.1
       },
       "forecast_drivers": [
         {
           "key": "season",
-          "contribution": 1.1008,
+          "contribution": 1.097,
           "month": 12
         },
         {
@@ -1445,9 +1447,9 @@
         },
         {
           "key": "sea_temperature",
-          "contribution": 0.6627,
-          "anomaly_90d": 0.6369,
-          "anomaly_30d": 0.3301
+          "contribution": 0.6579,
+          "anomaly_90d": 0.6322,
+          "anomaly_30d": 0.3125
         },
         {
           "key": "enso",
@@ -1457,22 +1459,22 @@
         },
         {
           "key": "rainfall",
-          "contribution": 0.0369,
-          "anomaly_60d": -0.2255,
-          "anomaly_30d": -0.2359
+          "contribution": 0.036,
+          "anomaly_60d": -0.2011,
+          "anomaly_30d": -0.1691
         }
       ],
       "environmental_data": {
-        "Chlorophyll-a": "0.81 mg/m3",
-        "Temperature": "28.66 \u00b0C",
+        "Chlorophyll-a": "0.76 mg/m3",
+        "Temperature": "28.73 \u00b0C",
         "Salinity (PSU)": "33.86 PSU",
-        "MLD (m)": "19.08 m",
-        "Precipitation": "31.08 mm",
+        "MLD (m)": "17.34 m",
+        "Precipitation": "30.1 mm",
         "NDVI": "0.6367",
-        "U-Wind Speed (m/s)": "-3.05 m/s",
-        "V-Wind Speed (m/s)": "-1.74 m/s",
-        "U-VEL (m/s)": "-0.13 m/s",
-        "V-VEL (m/s)": "0.035 m/s"
+        "U-Wind Speed (m/s)": "-2.99 m/s",
+        "V-Wind Speed (m/s)": "-1.8 m/s",
+        "U-VEL (m/s)": "-0.125 m/s",
+        "V-VEL (m/s)": "0.037 m/s"
       },
       "data_quality": {
         "quality_score": 0.91,
@@ -1483,34 +1485,34 @@
         "environment_data_source": "cmems_gee_merged",
         "environment_imputation_strategy": "Hybrid: Gap-Type Adaptive",
         "forecasting_model": "Ensemble",
-        "base_xgboost_probability": 0.746738,
+        "base_xgboost_probability": 0.728744,
         "sequence_models_probability": null,
         "xgboost_weight_damped": false,
-        "final_probability": 0.24923,
+        "final_probability": 0.249217,
         "final_probability_source": "ensemble",
         "env_model_inputs": {
-          "thetao_roll30": 0.3301,
-          "thetao_roll60": 0.5519,
-          "thetao_roll90": 0.6369,
-          "precip_mm_day_roll30": -0.2359,
-          "precip_mm_day_roll60": -0.2255,
-          "precip_mm_day_roll90": -0.2231,
-          "doy_sin": -0.4364,
-          "doy_cos": 0.8998,
+          "thetao_roll30": 0.3125,
+          "thetao_roll60": 0.5445,
+          "thetao_roll90": 0.6322,
+          "precip_mm_day_roll30": -0.1691,
+          "precip_mm_day_roll60": -0.2011,
+          "precip_mm_day_roll90": -0.209,
+          "doy_sin": -0.4208,
+          "doy_cos": 0.9071,
           "oni": 2.16,
           "clim_rate": 0.1624,
           "site_rate_365": 0.0
         },
         "env_model_precip_sources": {
-          "imerg": 63,
+          "imerg": 64,
           "missing": 2
         },
         "env_model_trained_through": "2026-10-01",
-        "ensemble_logistic_probability": 0.18104,
+        "ensemble_logistic_probability": 0.179621,
         "ensemble_deep_probabilities": {
-          "lstm": 0.308766,
-          "gru": 0.339199,
-          "transformer": 0.304294
+          "lstm": 0.311008,
+          "gru": 0.341067,
+          "transformer": 0.304362
         },
         "environment_imputation_sources": {
           "CHL": "observed",
@@ -1526,16 +1528,16 @@
           "vo": "observed"
         },
         "historical_positive_signal": false,
-        "days_since_last_positive": 1081,
+        "days_since_last_positive": 1082,
         "recent_positive_rate_90d": 0.0,
         "recent_positive_rate_365d": 0.0,
         "cmems_source": "cmems_live",
         "cmems_source_dates": {
-          "thetao": "2026-12-05",
-          "so": "2026-12-05",
-          "currents": "2026-12-05",
-          "mixed_layer": "2026-12-05",
-          "chlorophyll": "2026-12-03"
+          "thetao": "2026-12-06",
+          "so": "2026-12-06",
+          "currents": "2026-12-06",
+          "mixed_layer": "2026-12-06",
+          "chlorophyll": "2026-12-04"
         },
         "gee_available": true,
         "gee_params": [
@@ -1547,63 +1549,63 @@
       },
       "explanation": "Very low bloom risk; environmental conditions are currently unfavorable for red tide development.",
       "model_inputs": {
-        "CHL": 0.808577,
+        "CHL": 0.761518,
         "NDVI_daily": 0.6367,
-        "mlotst": 19.083838,
-        "precip_mm_day": 31.08,
-        "so": 33.85909,
-        "thetao": 28.662772,
-        "uo": -0.130174,
-        "vo": 0.035057,
-        "wind_speed_ms": 3.511,
-        "wind_u_ms": -3.052,
-        "wind_v_ms": -1.737
+        "mlotst": 17.341657,
+        "precip_mm_day": 30.1,
+        "so": 33.862769,
+        "thetao": 28.731749,
+        "uo": -0.124902,
+        "vo": 0.037145,
+        "wind_speed_ms": 3.49,
+        "wind_u_ms": -2.988,
+        "wind_v_ms": -1.803
       },
       "five_day_forecast": [
         {
           "forecast_day": 1,
-          "date": "2026-12-06",
-          "day_label": "Sun",
+          "date": "2026-12-07",
+          "day_label": "Mon",
           "risk_level": "Very Low Risk",
           "confidence": "71.3%",
           "probability": "Very Low"
         },
         {
           "forecast_day": 2,
-          "date": "2026-12-07",
-          "day_label": "Mon",
+          "date": "2026-12-08",
+          "day_label": "Tue",
           "risk_level": "Very Low Risk",
           "confidence": "67.8%",
           "probability": "Very Low"
         },
         {
           "forecast_day": 3,
-          "date": "2026-12-08",
-          "day_label": "Tue",
+          "date": "2026-12-09",
+          "day_label": "Wed",
           "risk_level": "Very Low Risk",
           "confidence": "64.4%",
           "probability": "Very Low"
         },
         {
           "forecast_day": 4,
-          "date": "2026-12-09",
-          "day_label": "Wed",
+          "date": "2026-12-10",
+          "day_label": "Thu",
           "risk_level": "Very Low Risk",
           "confidence": "61.2%",
           "probability": "Very Low"
         },
         {
           "forecast_day": 5,
-          "date": "2026-12-10",
-          "day_label": "Thu",
+          "date": "2026-12-11",
+          "day_label": "Fri",
           "risk_level": "Very Low Risk",
           "confidence": "58.1%",
           "probability": "Very Low"
         },
         {
           "forecast_day": 6,
-          "date": "2026-12-11",
-          "day_label": "Fri",
+          "date": "2026-12-12",
+          "day_label": "Sat",
           "risk_level": "Very Low Risk",
           "confidence": "55.2%",
           "probability": "Very Low"
@@ -1614,7 +1616,7 @@
       "location": "Sapian Bay",
       "latitude": 11.4936,
       "longitude": 122.6186,
-      "date": "2026-12-05",
+      "date": "2026-12-06",
       "risk_level": "Very Low Risk",
       "confidence": "75.5%",
       "red_tide_probability": "Very Low",
@@ -1624,15 +1626,15 @@
         "Continue regular monitoring."
       ],
       "contributing_factors": {
-        "chl-a": 0.642,
-        "sst": 28.69,
+        "chl-a": 0.588,
+        "sst": 28.75,
         "salinity": 33.9,
-        "rainfall": 24.2
+        "rainfall": 44.8
       },
       "forecast_drivers": [
         {
           "key": "season",
-          "contribution": 1.1008,
+          "contribution": 1.097,
           "month": 12
         },
         {
@@ -1645,9 +1647,9 @@
         },
         {
           "key": "sea_temperature",
-          "contribution": 0.6481,
-          "anomaly_90d": 0.6243,
-          "anomaly_30d": 0.3982
+          "contribution": 0.6451,
+          "anomaly_90d": 0.6216,
+          "anomaly_30d": 0.3817
         },
         {
           "key": "enso",
@@ -1657,21 +1659,21 @@
         },
         {
           "key": "rainfall",
-          "contribution": 0.0374,
-          "anomaly_60d": -0.2755,
-          "anomaly_30d": -0.2487
+          "contribution": 0.0399,
+          "anomaly_60d": -0.2499,
+          "anomaly_30d": -0.1894
         }
       ],
       "environmental_data": {
-        "Chlorophyll-a": "0.64 mg/m3",
-        "Temperature": "28.69 \u00b0C",
+        "Chlorophyll-a": "0.59 mg/m3",
+        "Temperature": "28.75 \u00b0C",
         "Salinity (PSU)": "33.9 PSU",
-        "MLD (m)": "19.18 m",
-        "Precipitation": "24.18 mm",
+        "MLD (m)": "17.24 m",
+        "Precipitation": "44.79 mm",
         "NDVI": "0.7989",
-        "U-Wind Speed (m/s)": "-2.69 m/s",
-        "V-Wind Speed (m/s)": "-1.42 m/s",
-        "U-VEL (m/s)": "-0.113 m/s",
+        "U-Wind Speed (m/s)": "-2.71 m/s",
+        "V-Wind Speed (m/s)": "-1.49 m/s",
+        "U-VEL (m/s)": "-0.105 m/s",
         "V-VEL (m/s)": "0.053 m/s"
       },
       "data_quality": {
@@ -1683,34 +1685,34 @@
         "environment_data_source": "cmems_gee_merged",
         "environment_imputation_strategy": "Hybrid: Gap-Type Adaptive",
         "forecasting_model": "Ensemble",
-        "base_xgboost_probability": 0.747045,
+        "base_xgboost_probability": 0.729065,
         "sequence_models_probability": null,
         "xgboost_weight_damped": false,
-        "final_probability": 0.244668,
+        "final_probability": 0.244749,
         "final_probability_source": "ensemble",
         "env_model_inputs": {
-          "thetao_roll30": 0.3982,
-          "thetao_roll60": 0.5756,
-          "thetao_roll90": 0.6243,
-          "precip_mm_day_roll30": -0.2487,
-          "precip_mm_day_roll60": -0.2755,
-          "precip_mm_day_roll90": -0.2661,
-          "doy_sin": -0.4364,
-          "doy_cos": 0.8998,
+          "thetao_roll30": 0.3817,
+          "thetao_roll60": 0.5701,
+          "thetao_roll90": 0.6216,
+          "precip_mm_day_roll30": -0.1894,
+          "precip_mm_day_roll60": -0.2499,
+          "precip_mm_day_roll90": -0.2559,
+          "doy_sin": -0.4208,
+          "doy_cos": 0.9071,
           "oni": 2.16,
           "clim_rate": 0.2611,
           "site_rate_365": 0.0
         },
         "env_model_precip_sources": {
-          "imerg": 63,
+          "imerg": 64,
           "missing": 2
         },
         "env_model_trained_through": "2026-10-01",
-        "ensemble_logistic_probability": 0.174143,
+        "ensemble_logistic_probability": 0.173539,
         "ensemble_deep_probabilities": {
-          "lstm": 0.314138,
-          "gru": 0.333675,
-          "transformer": 0.297768
+          "lstm": 0.315239,
+          "gru": 0.33559,
+          "transformer": 0.297047
         },
         "environment_imputation_sources": {
           "CHL": "observed",
@@ -1726,16 +1728,16 @@
           "vo": "observed"
         },
         "historical_positive_signal": false,
-        "days_since_last_positive": 1081,
+        "days_since_last_positive": 1082,
         "recent_positive_rate_90d": 0.0,
         "recent_positive_rate_365d": 0.0,
         "cmems_source": "cmems_live",
         "cmems_source_dates": {
-          "thetao": "2026-12-05",
-          "so": "2026-12-05",
-          "currents": "2026-12-05",
-          "mixed_layer": "2026-12-05",
-          "chlorophyll": "2026-12-03"
+          "thetao": "2026-12-06",
+          "so": "2026-12-06",
+          "currents": "2026-12-06",
+          "mixed_layer": "2026-12-06",
+          "chlorophyll": "2026-12-04"
         },
         "gee_available": true,
         "gee_params": [
@@ -1747,63 +1749,63 @@
       },
       "explanation": "Very low bloom risk; environmental conditions are currently unfavorable for red tide development.",
       "model_inputs": {
-        "CHL": 0.641937,
+        "CHL": 0.58812,
         "NDVI_daily": 0.7989,
-        "mlotst": 19.176557,
-        "precip_mm_day": 24.18,
-        "so": 33.903988,
-        "thetao": 28.686357,
-        "uo": -0.112748,
-        "vo": 0.053431,
-        "wind_speed_ms": 3.04,
-        "wind_u_ms": -2.687,
-        "wind_v_ms": -1.421
+        "mlotst": 17.239025,
+        "precip_mm_day": 44.79,
+        "so": 33.902368,
+        "thetao": 28.749864,
+        "uo": -0.104652,
+        "vo": 0.052656,
+        "wind_speed_ms": 3.089,
+        "wind_u_ms": -2.706,
+        "wind_v_ms": -1.489
       },
       "five_day_forecast": [
         {
           "forecast_day": 1,
-          "date": "2026-12-06",
-          "day_label": "Sun",
+          "date": "2026-12-07",
+          "day_label": "Mon",
           "risk_level": "Very Low Risk",
-          "confidence": "71.8%",
+          "confidence": "71.7%",
           "probability": "Very Low"
         },
         {
           "forecast_day": 2,
-          "date": "2026-12-07",
-          "day_label": "Mon",
+          "date": "2026-12-08",
+          "day_label": "Tue",
           "risk_level": "Very Low Risk",
           "confidence": "68.2%",
           "probability": "Very Low"
         },
         {
           "forecast_day": 3,
-          "date": "2026-12-08",
-          "day_label": "Tue",
+          "date": "2026-12-09",
+          "day_label": "Wed",
           "risk_level": "Very Low Risk",
           "confidence": "64.8%",
           "probability": "Very Low"
         },
         {
           "forecast_day": 4,
-          "date": "2026-12-09",
-          "day_label": "Wed",
+          "date": "2026-12-10",
+          "day_label": "Thu",
           "risk_level": "Very Low Risk",
           "confidence": "61.5%",
           "probability": "Very Low"
         },
         {
           "forecast_day": 5,
-          "date": "2026-12-10",
-          "day_label": "Thu",
+          "date": "2026-12-11",
+          "day_label": "Fri",
           "risk_level": "Very Low Risk",
           "confidence": "58.4%",
           "probability": "Very Low"
         },
         {
           "forecast_day": 6,
-          "date": "2026-12-11",
-          "day_label": "Fri",
+          "date": "2026-12-12",
+          "day_label": "Sat",
           "risk_level": "Very Low Risk",
           "confidence": "55.5%",
           "probability": "Very Low"
