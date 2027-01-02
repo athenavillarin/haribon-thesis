@@ -2,7 +2,8 @@
 plot_model_comparison.py
 ========================
 Bar chart of all-site AUC and per-site AUC for every model in the results
-tables (thesis Fig. 4.6). Reads the saved summaries, so nothing is retrained.
+tables (thesis Fig. 4.6). Reads the "with imputation" scores saved by
+compare_imputation.py, so nothing is retrained.
 
 Usage:
     cd evaluation
@@ -26,30 +27,30 @@ import pandas as pd  # noqa: E402
 RESULTS_DIR = Path(__file__).resolve().parent / "results"
 OUTPUT = RESULTS_DIR / "figures" / "model_comparison_auc.png"
 
-# (summary file, model key, label, group)
+# (model key, label, group)
 ROWS = [
-    ("leakfree", "climatology", "Site rate by month\n(baseline)", "baseline"),
-    ("leakfree", "xgboost", "XGBoost\n(raw inputs)", "raw"),
-    ("leakfree", "lstm", "LSTM\n(raw inputs)", "raw"),
-    ("leakfree", "gru", "GRU\n(raw inputs)", "raw"),
-    ("leakfree", "transformer", "Transformer\n(raw inputs)", "raw"),
-    ("dl_anomaly", "lstm", "LSTM\n(anomaly features)", "anomaly"),
-    ("dl_anomaly", "gru", "GRU\n(anomaly features)", "anomaly"),
-    ("dl_anomaly", "transformer", "Transformer\n(anomaly features)", "anomaly"),
-    ("dl_anomaly", "env_model", "Logistic\nregression", "anomaly"),
-    ("dl_anomaly", "dl_lr", "Ensemble\n(deployed)", "ensemble"),
+    ("climatology", "Site rate by month\n(baseline)", "baseline"),
+    ("xgboost_raw", "XGBoost\n(raw inputs)", "raw"),
+    ("lstm_raw", "LSTM\n(raw inputs)", "raw"),
+    ("gru_raw", "GRU\n(raw inputs)", "raw"),
+    ("transformer_raw", "Transformer\n(raw inputs)", "raw"),
+    ("lstm_anomaly", "LSTM\n(anomaly\nfeatures)", "anomaly"),
+    ("gru_anomaly", "GRU\n(anomaly\nfeatures)", "anomaly"),
+    ("transformer_anomaly", "Transformer\n(anomaly\nfeatures)", "anomaly"),
+    ("logistic_regression", "Logistic\nregression", "anomaly"),
+    ("ensemble", "Ensemble\n(deployed)", "ensemble"),
 ]
 COLORS = {"baseline": "#9e9e9e", "raw": "#e0a458", "anomaly": "#5b8fc7", "ensemble": "#1f4e8c"}
 
 
 def load_rows() -> pd.DataFrame:
-    summaries = {name: pd.read_csv(RESULTS_DIR / f"{name}_summary.csv").set_index("model")
-                 for name in {r[0] for r in ROWS}}
+    per_split = pd.read_csv(RESULTS_DIR / "imputation_comparison_per_split.csv")
+    means = per_split[per_split["imputation"] == "with"].groupby("model")[["pooled_auc", "per_site_auc"]].mean()
     return pd.DataFrame([
         {"label": label, "group": group,
-         "auc": summaries[src].loc[key, "pooled_auc_mean"],
-         "per_site_auc": summaries[src].loc[key, "per_site_auc_mean"]}
-        for src, key, label, group in ROWS
+         "auc": means.loc[key, "pooled_auc"],
+         "per_site_auc": means.loc[key, "per_site_auc"]}
+        for key, label, group in ROWS
     ])
 
 
@@ -65,7 +66,8 @@ def main() -> None:
     bars_site = ax.bar(x + width / 2, df["per_site_auc"], width, color=colors, edgecolor="black",
                        linewidth=0.5, hatch="///", alpha=0.75)
     for bars in (bars_all, bars_site):
-        ax.bar_label(bars, fmt="%.3f", fontsize=7.5, padding=2)
+        ax.bar_label(bars, fmt="%.3f", fontsize=7.5, padding=2,
+                     bbox=dict(facecolor="white", edgecolor="none", pad=0.6), zorder=5)
 
     ax.axhline(0.5, color="red", linestyle="--", linewidth=1)
     ax.axhline(baseline_site, color="#555555", linestyle=":", linewidth=1.2)
