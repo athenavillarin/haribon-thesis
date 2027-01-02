@@ -153,17 +153,19 @@ def _history_priors(df: pd.DataFrame, train_end: pd.Timestamp) -> pd.DataFrame:
 
 
 def build_features(daily: pd.DataFrame, train_end: str, keep_unlabeled: bool = False,
-                   drivers: list[str] = DRIVERS) -> pd.DataFrame:
+                   drivers: list[str] = DRIVERS, impute: bool = True) -> pd.DataFrame:
     """
     Return one row per site-day with core_features(drivers), PRIOR_FEATURES, the next-day
     target and its training weight. Every statistic uses dates up to `train_end`.
     Rows whose next-day label is unknown are dropped unless `keep_unlabeled`,
-    which inference uses to score today.
+    which inference uses to score today. With `impute=False` gaps stay missing
+    and the rolling means cover only the days that have data.
     """
     train_end = pd.Timestamp(train_end)
     df = daily.copy()
     is_train = df["Date"] <= train_end
-    df = impute_causal(df, is_train, drivers)
+    if impute:
+        df = impute_causal(df, is_train, drivers)
 
     train = df[is_train]
     clim = train.groupby(["Location_Name", "Month"])[drivers].mean()
