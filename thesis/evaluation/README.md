@@ -26,6 +26,7 @@ Scores every model against simple predictors that use no environmental data, on 
 | `baselines.py` | Scores the saved models as they are (`--no-models` for baselines only) |
 | `retrain_leakfree.py` | Retrains LSTM, GRU, Transformer and XGBoost without look-ahead, and scores them alongside `env_model` |
 | `train_dl_anomaly.py` | Trains LSTM, GRU and Transformer on the `env_model` features instead of raw daily values (`--all-drivers` for all 11 environmental parameters) |
+| `compare_imputation.py` | Scores every model with and without imputation of missing environmental data |
 | `plot_model_comparison.py` | Draws the all-site and per-site AUC chart (`results/figures/model_comparison_auc.png`) from the saved summaries |
 
 `retrain_leakfree.py` keeps the original architectures, lookback, loss and features, and changes only what leaked or was mis-validated:
@@ -123,6 +124,38 @@ The change of inputs, not of architecture, accounts for the improvement: within-
 
 Adding any single parameter to the logistic regression leaves per-site AUC at 0.615–0.672; the two small gains (east–west wind and current) come only from 2020, when 3 sites are scored. Within sites, sea temperature anomalies point the same way at 8 of 9 sites, while salinity, mixed layer depth and NDVI change direction between sites, so a pooled model can only use them to tell sites apart. Chlorophyll-a points the same way at 7 of 9 sites but is weak (within-site AUC 0.57).
 
+## Results: with vs without imputation (`results/imputation_comparison_summary.csv`)
+
+`compare_imputation.py` scores every model twice on the same splits, test rows and labels. Each cell is **without → with** imputation, averaged over the 6 splits.
+
+| Model | AUC | Per-site AUC | Precision | Recall | F1 |
+|---|---|---|---|---|---|
+| Site rate by month (baseline) | 0.729 → 0.729 | 0.689 → 0.689 | 0.551 → 0.551 | 0.152 → 0.152 | 0.234 → 0.234 |
+| XGBoost (raw inputs) | 0.725 → 0.707 | 0.526 → 0.536 | 0.454 → 0.388 | 0.506 → 0.439 | 0.432 → 0.391 |
+| LSTM (raw inputs) | 0.712 → 0.678 | 0.450 → 0.508 | 0.091 → 0.453 | 0.003 → 0.029 | 0.005 → 0.052 |
+| GRU (raw inputs) | 0.713 → 0.664 | 0.458 → 0.483 | 0.325 → 0.490 | 0.007 → 0.030 | 0.014 → 0.051 |
+| Transformer (raw inputs) | 0.565 → 0.630 | 0.432 → 0.489 | 0.192 → 0.203 | 0.638 → 0.658 | 0.270 → 0.271 |
+| LSTM (anomaly features) | 0.767 → 0.767 | 0.661 → 0.662 | 0.642 → 0.642 | 0.320 → 0.320 | 0.396 → 0.396 |
+| GRU (anomaly features) | 0.790 → 0.790 | 0.655 → 0.654 | 0.647 → 0.647 | 0.447 → 0.446 | 0.498 → 0.498 |
+| Transformer (anomaly features) | 0.776 → 0.776 | 0.683 → 0.682 | 0.477 → 0.477 | 0.330 → 0.330 | 0.374 → 0.374 |
+| Logistic regression | 0.803 → 0.803 | 0.667 → 0.667 | 0.683 → 0.683 | 0.441 → 0.441 | 0.502 → 0.502 |
+| Ensemble (deployed) | 0.797 → 0.797 | 0.669 → 0.669 | 0.692 → 0.692 | 0.448 → 0.448 | 0.514 → 0.514 |
+
+- **With:** forward-fill for up to 14 days, then the site's training-period monthly mean.
+- **Without, raw inputs:** every missing value becomes one constant per feature (its training mean), with an extra 0/1 input marking missing NDVI, the only feature with gaps in training. All four models get the same treatment. `xgboost_native_raw` in the CSV is a side check where XGBoost handles the missing values itself.
+- **Without, anomaly features:** the 30/60/90-day means use only the days that have data.
+- **Runs:** raw-input models average the metrics of 3 seeded runs, so their "with" values differ from the single run in `leakfree_summary.csv`.
+
+**Where the gaps are.** NDVI has no values before April 2017 to February 2019, depending on the site, and almost no gaps afterwards. The other parameters have about 25 missing days at 7 sites, all in January to June 2026. Test windows for 2020–2025 therefore have no gaps: there, imputation only changes the NDVI training history of the raw-input models.
+
+**Reading the table**
+
+- **No consistent gain on raw inputs.** With imputation, all-site AUC is lower for XGBoost, LSTM and GRU and higher for the Transformer. Nearly all of the LSTM and GRU drop comes from 2021; without that year the change is within 0.01 for XGBoost, LSTM and GRU. Per-site AUC is 0.01–0.06 higher with imputation, but stays near chance (0.48–0.54).
+- **LSTM and GRU precision is not meaningful.** At a 0.5 cutoff they predict almost no bans (recall 0.03 or less), and splits with no correct ban prediction count as precision 0.
+- **The Transformer is unstable.** Its AUC with imputation ranges from 0.52 to 0.70 across the 3 runs.
+- **The anomaly-feature models had almost nothing to impute.** They do not use NDVI, so both versions are identical in 2020–2025 and almost identical in 2025–26. This is not evidence that they tolerate missing data.
+- **The NDVI marker also tells the model which rows are from the early years**, so the "without" results are not purely the effect of skipping imputation.
+
 ## Findings
 
 1. **The original models' published scores came from corrupted data.** In `Combined_Labeled.csv`, about 36% of rows have month and day swapped (see `final_compiled_dataset/fix_date_swap.py`), and their scores also benefited from look-ahead imputation. None of the earlier numbers should be reported.
@@ -142,5 +175,6 @@ python baselines.py
 python retrain_leakfree.py          # ~2 h on CPU
 python train_dl_anomaly.py          # ~1.5 h on CPU
 python train_dl_anomaly.py --all-drivers
+python compare_imputation.py        # ~2 h on CPU
 python plot_model_comparison.py
 ```

@@ -64,13 +64,18 @@ XGB_GRID = [
 ]
 
 
-def build_sequences(grid: pd.DataFrame, cfg: dict) -> SimpleNamespace:
-    """Past-only imputation, then 30-day windows that predict the next day's label."""
+def build_sequences(grid: pd.DataFrame, cfg: dict, impute: bool = True) -> SimpleNamespace:
+    """Past-only imputation, then 30-day windows that predict the next day's label.
+
+    With `impute=False` gaps stay NaN in the windows.
+    """
     train_end = pd.Timestamp(cfg["train_end"])
-    df = impute_causal(grid.copy(), grid["Date"] <= train_end, FEATURES)
-    missing = [c for c in FEATURES if df[c].isna().any()]
-    if missing:
-        raise ValueError(f"No training-period data to impute {missing} for split {cfg['split_num']}")
+    df = grid.copy()
+    if impute:
+        df = impute_causal(df, df["Date"] <= train_end, FEATURES)
+        missing = [c for c in FEATURES if df[c].isna().any()]
+        if missing:
+            raise ValueError(f"No training-period data to impute {missing} for split {cfg['split_num']}")
 
     X_tr, y_tr, d_tr, X_te, y_te, d_te, l_te = [], [], [], [], [], [], []
     for loc, g in df.groupby("Location_Name", sort=False):
@@ -121,7 +126,7 @@ def train_rnn(s: SimpleNamespace, kind: str) -> np.ndarray:
     tf.keras.backend.clear_session()
     tf.random.set_seed(SEED)
     build = _build_lstm_model if kind == "lstm" else _build_gru_model
-    model = build(n_features=len(FEATURES), lookback=LOOKBACK)
+    model = build(n_features=s.X_train.shape[2], lookback=LOOKBACK)
 
     def focal(y_true, y_pred, alpha=0.25, gamma=2.0):
         y_pred = tf.clip_by_value(y_pred, 1e-7, 1 - 1e-7)
@@ -148,7 +153,7 @@ def train_rnn(s: SimpleNamespace, kind: str) -> np.ndarray:
     # Refit on the full training period for the chosen number of epochs
     tf.keras.backend.clear_session()
     tf.random.set_seed(SEED)
-    model = build(n_features=len(FEATURES), lookback=LOOKBACK)
+    model = build(n_features=s.X_train.shape[2], lookback=LOOKBACK)
     model.compile(optimizer=tf.keras.optimizers.Adam(1e-3), loss=focal)
     model.fit(s.X_train, s.y_train.astype(np.float32), epochs=best_epochs, batch_size=64,
               class_weight=class_weight(s.y_train), verbose=0)
