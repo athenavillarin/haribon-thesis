@@ -131,30 +131,31 @@ Adding any single parameter to the logistic regression leaves per-site AUC at 0.
 | Model | AUC | Per-site AUC | Precision | Recall | F1 |
 |---|---|---|---|---|---|
 | Site rate by month (baseline) | 0.729 → 0.729 | 0.689 → 0.689 | 0.551 → 0.551 | 0.152 → 0.152 | 0.234 → 0.234 |
-| XGBoost (raw inputs) | 0.725 → 0.707 | 0.526 → 0.536 | 0.454 → 0.388 | 0.506 → 0.439 | 0.432 → 0.391 |
-| LSTM (raw inputs) | 0.712 → 0.678 | 0.450 → 0.508 | 0.091 → 0.453 | 0.003 → 0.029 | 0.005 → 0.052 |
-| GRU (raw inputs) | 0.713 → 0.664 | 0.458 → 0.483 | 0.325 → 0.490 | 0.007 → 0.030 | 0.014 → 0.051 |
-| Transformer (raw inputs) | 0.565 → 0.630 | 0.432 → 0.489 | 0.192 → 0.203 | 0.638 → 0.658 | 0.270 → 0.271 |
+| XGBoost (raw inputs) | 0.680 → 0.707 | 0.531 → 0.536 | 0.387 → 0.388 | 0.513 → 0.439 | 0.431 → 0.391 |
+| LSTM (raw inputs) | 0.653 → 0.678 | 0.525 → 0.508 | 0.544 → 0.453 | 0.031 → 0.029 | 0.055 → 0.052 |
+| GRU (raw inputs) | 0.645 → 0.664 | 0.501 → 0.483 | 0.566 → 0.490 | 0.040 → 0.030 | 0.069 → 0.051 |
+| Transformer (raw inputs) | 0.547 → 0.630 | 0.513 → 0.489 | 0.217 → 0.203 | 0.555 → 0.658 | 0.244 → 0.271 |
 | LSTM (anomaly features) | 0.767 → 0.767 | 0.661 → 0.662 | 0.642 → 0.642 | 0.320 → 0.320 | 0.396 → 0.396 |
 | GRU (anomaly features) | 0.790 → 0.790 | 0.655 → 0.654 | 0.647 → 0.647 | 0.447 → 0.446 | 0.498 → 0.498 |
 | Transformer (anomaly features) | 0.776 → 0.776 | 0.683 → 0.682 | 0.477 → 0.477 | 0.330 → 0.330 | 0.374 → 0.374 |
 | Logistic regression | 0.803 → 0.803 | 0.667 → 0.667 | 0.683 → 0.683 | 0.441 → 0.441 | 0.502 → 0.502 |
 | Ensemble (deployed) | 0.797 → 0.797 | 0.669 → 0.669 | 0.692 → 0.692 | 0.448 → 0.448 | 0.514 → 0.514 |
 
-- **With:** forward-fill for up to 14 days, then the site's training-period monthly mean.
-- **Without, raw inputs:** every missing value becomes one constant per feature (its training mean), with an extra 0/1 input marking missing NDVI, the only feature with gaps in training. All four models get the same treatment. `xgboost_native_raw` in the CSV is a side check where XGBoost handles the missing values itself.
+- **With:** NDVI linearly interpolated between satellite scenes (done at extraction), then forward-fill for up to 14 days, then the site's training-period monthly mean.
+- **Without, raw inputs:** NDVI uses only the observed scenes (`NDVI_raw`). Every missing value becomes one constant per feature (its training mean), with an extra 0/1 input marking missing NDVI, the only feature with gaps in training. All four models get the same treatment. `xgboost_native_raw` in the CSV is a side check where XGBoost handles the missing values itself.
 - **Without, anomaly features:** the 30/60/90-day means use only the days that have data.
 - **Runs:** raw-input models average the metrics of 3 seeded runs, so their "with" values differ from the single run in `leakfree_summary.csv`.
 
-**Where the gaps are.** NDVI has no values before April 2017 to February 2019, depending on the site, and almost no gaps afterwards. The other parameters have about 25 missing days at 7 sites, all in January to June 2026. Test windows for 2020–2025 therefore have no gaps: there, imputation only changes the NDVI training history of the raw-input models.
+**Where the gaps are.** NDVI is observed on 2–7% of days per site, and has no scenes before April 2017 to February 2019, depending on the site. The other parameters have about 25 missing days at 7 sites, all in January to June 2026.
 
 **Reading the table**
 
-- **No consistent gain on raw inputs.** With imputation, all-site AUC is lower for XGBoost, LSTM and GRU and higher for the Transformer. Nearly all of the LSTM and GRU drop comes from 2021; without that year the change is within 0.01 for XGBoost, LSTM and GRU. Per-site AUC is 0.01–0.06 higher with imputation, but stays near chance (0.48–0.54).
-- **LSTM and GRU precision is not meaningful.** At a 0.5 cutoff they predict almost no bans (recall 0.03 or less), and splits with no correct ban prediction count as precision 0.
-- **The Transformer is unstable.** Its AUC with imputation ranges from 0.52 to 0.70 across the 3 runs.
+- **Imputation raises all-site AUC for all four raw-input models**, by about 0.02 to 0.03 for XGBoost, LSTM and GRU and 0.08 for the Transformer. The gain is not in every year: all four score lower with imputation in 2023.
+- **Other metrics are mixed.** Per-site AUC stays near chance in both versions (0.48–0.54), and F1 falls for XGBoost, LSTM and GRU.
+- **The Transformer is unstable.** Its AUC ranges over 0.52–0.70 with imputation and 0.51–0.60 without, across the 3 runs. For the other three, every run with imputation beats every run without.
+- **LSTM and GRU precision is not reliable.** They predict few bans at a 0.5 cutoff (recall 0.04 or less), and splits with no correct ban prediction count as precision 0.
 - **The anomaly-feature models had almost nothing to impute.** They do not use NDVI, so both versions are identical in 2020–2025 and almost identical in 2025–26. This is not evidence that they tolerate missing data.
-- **The NDVI marker also tells the model which rows are from the early years**, so the "without" results are not purely the effect of skipping imputation.
+- **NDVI interpolation uses the next scene**, so the raw-input "with" version is not strictly past-only.
 
 ## Findings
 
