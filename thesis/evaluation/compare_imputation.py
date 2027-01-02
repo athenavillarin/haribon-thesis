@@ -8,10 +8,12 @@ With imputation (the thesis pipeline): short gaps are forward-filled, longer
 gaps take the site's training-period monthly mean.
 
 Without imputation, no missing value is estimated:
-  xgboost (raw)            missing values are left missing (native handling)
-  lstm/gru/transformer     missing values are set to a constant after scaling,
-  (raw)                    with an extra 0/1 input marking them as missing
+  raw-input models         missing values are set to a constant after scaling,
+                           with an extra 0/1 input marking them as missing
   anomaly-feature models   rolling means use only the days that have data
+
+xgboost_native_raw is a side check in which XGBoost keeps the missing values
+and handles them itself instead.
 
 Raw-input models are trained once per seed in SEEDS and their metrics averaged.
 Anomaly-feature deep models average the predictions of their seeds, as in
@@ -107,11 +109,11 @@ def seed_everything(seed: int) -> None:
 def run_raw(split: int, model: str, arm: str, seed: int) -> dict[str, np.ndarray]:
     s = raw_split(split, arm)
     raw.SEED = seed
-    raw.MODEL_DIR = CACHE_DIR / "weights" / f"{arm}_seed{seed}"
-    if model == "xgboost":
-        return {arm: raw.train_xgboost(s)}
-    if arm == "without":
+    raw.MODEL_DIR = CACHE_DIR / "weights" / f"{model}_{arm}_seed{seed}"
+    if arm == "without" and model != "xgboost":
         s = mark_missing(type(s)(**vars(s)))
+    if model.startswith("xgboost"):
+        return {arm: raw.train_xgboost(s)}
     seed_everything(seed)
     return {arm: raw.train_rnn(s, model) if model in ("lstm", "gru") else raw.train_transformer(s)}
 
@@ -144,6 +146,7 @@ def run_job(job: tuple) -> tuple[tuple, float]:
 def list_jobs(splits: list[int]) -> list[tuple]:
     jobs = [("raw", sp, m, arm, seed) for m in ("transformer", "lstm", "gru", "xgboost")
             for sp in sorted(splits, reverse=True) for arm in ARMS for seed in SEEDS]
+    jobs += [("raw", sp, "xgboost_marked", "without", seed) for sp in splits for seed in SEEDS]
     jobs += [("anomaly", sp, m, seed) for sp in splits for m in anomaly.DL_MODELS for seed in range(anomaly.N_SEEDS)]
     return jobs + [("anomaly", sp, "env_model", 0) for sp in splits]
 
@@ -154,7 +157,8 @@ def load_scores(split: int) -> dict[tuple[str, str, int], np.ndarray]:
     for arm in ARMS:
         for model in RAW_MODELS:
             for seed in SEEDS:
-                scores[(f"{model}_raw", arm, seed)] = np.load(job_path(("raw", split, model, arm, seed)))[arm]
+                trained = "xgboost_marked" if (model, arm) == ("xgboost", "without") else model
+                scores[(f"{model}_raw", arm, seed)] = np.load(job_path(("raw", split, trained, arm, seed)))[arm]
         for model in anomaly.DL_MODELS:
             scores[(f"{model}_anomaly", arm, 0)] = np.mean(
                 [np.load(job_path(("anomaly", split, model, seed)))[arm] for seed in range(anomaly.N_SEEDS)], axis=0)
@@ -162,6 +166,8 @@ def load_scores(split: int) -> dict[tuple[str, str, int], np.ndarray]:
         deep = np.mean([scores[(f"{m}_anomaly", arm, 0)] for m in anomaly.DL_MODELS], axis=0)
         scores[("logistic_regression", arm, 0)] = logistic
         scores[("ensemble", arm, 0)] = (deep + logistic) / 2
+        for seed in SEEDS:
+            scores[("xgboost_native_raw", arm, seed)] = np.load(job_path(("raw", split, "xgboost", arm, seed)))[arm]
     return scores
 
 
