@@ -7,9 +7,10 @@ on the same splits, test rows and labels.
 With imputation (the thesis pipeline): short gaps are forward-filled, longer
 gaps take the site's training-period monthly mean.
 
-Without imputation, no missing value is estimated:
-  raw-input models         missing values are set to a constant after scaling,
-                           with an extra 0/1 input marking them as missing
+Without imputation, no value is estimated from the site, season or nearby days:
+  raw-input models         missing values are set to one constant per feature (its
+                           training mean), with an extra 0/1 input marking them as
+                           missing for features that have gaps in training (NDVI)
   anomaly-feature models   rolling means use only the days that have data
 
 xgboost_native_raw is a side check in which XGBoost keeps the missing values
@@ -75,14 +76,15 @@ CONFIGS = {cfg["split_num"]: cfg for cfg in SPLITS}
 
 
 def mark_missing(s):
-    """Replace NaN with a constant and append a 0/1 input per feature that has gaps in training."""
-    flagged = [i for i in range(len(FEATURES)) if np.isnan(s.X_raw_train[..., i]).any()]
-    for part in ("train", "test"):
-        raw_x = getattr(s, f"X_raw_{part}")
-        flags = np.isnan(raw_x[..., flagged]).astype(np.float32)
-        scaled = np.nan_to_num(getattr(s, f"X_{part}"), nan=0.0)
-        setattr(s, f"X_{part}", np.concatenate([scaled, flags], axis=-1))
-        setattr(s, f"X_raw_{part}", np.concatenate([raw_x, flags], axis=-1))
+    """Replace NaN with the feature's training mean and append a 0/1 input per feature that has gaps in training."""
+    gaps = np.isnan(s.X_raw_train).any(axis=(0, 1))
+    for name in ("X", "X_raw"):
+        train, test = getattr(s, f"{name}_train"), getattr(s, f"{name}_test")
+        mean = np.nanmean(train, axis=(0, 1), dtype=np.float64).astype(np.float32)
+        for part, x in (("train", train), ("test", test)):
+            missing = np.isnan(x)
+            filled = np.where(missing, mean, x)
+            setattr(s, f"{name}_{part}", np.concatenate([filled, missing[..., gaps].astype(np.float32)], axis=-1))
     return s
 
 
