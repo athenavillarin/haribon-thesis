@@ -4,11 +4,14 @@ compare_imputation.py
 Scores every model with and without imputation of missing environmental data,
 on the same splits, test rows and labels.
 
-With imputation (the thesis pipeline): short gaps are forward-filled, longer
-gaps take the site's training-period monthly mean.
+With imputation (the thesis pipeline): NDVI is linearly interpolated between
+satellite scenes (done when the dataset was extracted), then remaining short
+gaps are forward-filled and longer gaps take the site's training-period
+monthly mean.
 
 Without imputation, no value is estimated from the site, season or nearby days:
-  raw-input models         missing values are set to one constant per feature (its
+  raw-input models         NDVI uses only the observed scenes (NDVI_raw), and
+                           missing values are set to one constant per feature (its
                            training mean), with an extra 0/1 input marking them as
                            missing for features that have gaps in training (NDVI)
   anomaly-feature models   rolling means use only the days that have data
@@ -90,7 +93,10 @@ def mark_missing(s):
 
 @lru_cache(maxsize=1)
 def raw_split(split: int, arm: str):
-    return raw.build_sequences(load_grid(), CONFIGS[split], impute=ARMS[arm])
+    grid = load_grid()
+    if not ARMS[arm]:
+        grid["NDVI_daily"] = grid["NDVI_raw"]
+    return raw.build_sequences(grid, CONFIGS[split], impute=ARMS[arm])
 
 
 @lru_cache(maxsize=1)
